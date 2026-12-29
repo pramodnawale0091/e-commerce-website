@@ -1,0 +1,1 @@
+Cline and Ollama are connected successfully.

@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --import ./tests/ts-hooks.mjs --test tests/product-mapper.test.mjs tests/catalog.test.mjs tests/catalog-client.test.mjs tests/catalog-repository.test.mjs tests/auth-validation.test.mjs tests/auth-security.test.mjs tests/auth-dal.test.mjs tests/supabase-proxy.test.mjs tests/auth-actions.test.mjs tests/auth-callback.test.mjs tests/auth-components.test.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
