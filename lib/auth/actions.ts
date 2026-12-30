@@ -1,5 +1,6 @@
 import "server-only";
 
+import { revalidatePath } from "next/cache.js";
 import { redirect } from "next/navigation.js";
 import type { createClient as createServerClient } from "../supabase/server";
 import { getSiteOrigin } from "./config";
@@ -100,6 +101,7 @@ export interface AuthActionDependencies {
   readonly getCurrentUser: () => Promise<AuthenticatedUser | null>;
   readonly getSiteOrigin: () => string;
   readonly redirect: typeof redirect;
+  readonly revalidatePath: typeof revalidatePath;
 }
 
 function isFormData(value: unknown): value is FormData {
@@ -259,6 +261,7 @@ export function createAuthActions(
     },
     getSiteOrigin,
     redirect,
+    revalidatePath,
     ...overrides,
   };
 
@@ -376,6 +379,9 @@ export function createAuthActions(
     const destination = resolvePostLoginDestination(
       readFormValue(form, ["next", "redirectTo"])
     );
+    // Invalidate cached layout/header auth slots across routes (especially
+    // under Cache Components + Partial Prefetching) before redirecting.
+    dependencies.revalidatePath("/", "layout");
     return dependencies.redirect(destination);
   }
 
@@ -387,6 +393,7 @@ export function createAuthActions(
       // Logout still redirects after best-effort cleanup. Supabase SSR clears
       // session cookies through the server client cookie adapter.
     }
+    dependencies.revalidatePath("/", "layout");
     return dependencies.redirect("/login");
   }
 

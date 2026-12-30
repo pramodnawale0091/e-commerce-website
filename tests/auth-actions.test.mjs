@@ -50,6 +50,7 @@ function createHarness(options = {}) {
     getCurrentUser: 0,
     getSiteOrigin: 0,
     redirects: [],
+    revalidations: [],
     signUp: [],
     signInWithPassword: [],
     signOut: 0,
@@ -152,6 +153,9 @@ function createHarness(options = {}) {
     redirect(url) {
       calls.redirects.push(url);
       throw new RedirectSignal(url);
+    },
+    revalidatePath(path, type) {
+      calls.revalidations.push([path, type]);
     },
   });
 
@@ -761,6 +765,7 @@ test("logoutAction signs out through the server client and redirects to login", 
 
   assert.equal(harness.calls.createClient, 1);
   assert.equal(harness.calls.signOut, 1);
+  assert.deepEqual(harness.calls.revalidations, [["/", "layout"]]);
   assert.deepEqual(harness.calls.redirects, ["/login"]);
 });
 
