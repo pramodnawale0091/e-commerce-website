@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import ./tests/ts-hooks.mjs --test tests/product-mapper.test.mjs tests/catalog.test.mjs tests/catalog-client.test.mjs tests/catalog-repository.test.mjs tests/auth-validation.test.mjs tests/auth-security.test.mjs tests/auth-dal.test.mjs tests/supabase-proxy.test.mjs tests/auth-actions.test.mjs tests/auth-callback.test.mjs tests/auth-components.test.mjs"
+    "test": "node --import ./tests/ts-hooks.mjs --test tests/product-mapper.test.mjs tests/catalog.test.mjs tests/catalog-client.test.mjs tests/catalog-repository.test.mjs tests/auth-validation.test.mjs tests/auth-security.test.mjs tests/auth-dal.test.mjs tests/supabase-proxy.test.mjs tests/auth-actions.test.mjs tests/auth-callback.test.mjs tests/auth-components.test.mjs tests/seller-validation.test.mjs tests/seller-errors.test.mjs tests/seller-dal.test.mjs tests/seller-repository.test.mjs tests/seller-actions.test.mjs tests/seller-ui.test.mjs tests/admin-seller-dal.test.mjs tests/admin-seller-repository.test.mjs tests/admin-seller-actions.test.mjs tests/admin-seller-ui.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -55,7 +55,7 @@ const SUPPORT_LINKS: FooterActionLink[] = [
 ];
 
 const SELLER_LINKS: FooterActionLink[] = [
-  { label: "Become a Seller", href: "/#seller" },
+  { label: "Become a Seller", href: "/seller/apply" },
   {
     label: "Seller Dashboard",
     noticeTitle: "Seller Dashboard",
@@ -68,7 +68,7 @@ const SELLER_LINKS: FooterActionLink[] = [
     noticeMessage:
       "Seller onboarding policies and listing guidelines will be published here when seller registration opens.",
   },
-  { label: "Grow With ShopSphere", href: "/#seller" },
+  { label: "Grow With ShopSphere", href: "/seller/apply" },
 ];
 
 const COMPANY_LINKS: FooterActionLink[] = [

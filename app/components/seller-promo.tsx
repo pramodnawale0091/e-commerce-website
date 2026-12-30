@@ -1,6 +1,6 @@
 "use client";
 
-import { useMarketplace } from "./marketplace-context";
+import Link from "next/link";
 import {
   ArrowRightIcon,
   PackageIcon,
@@ -41,8 +41,6 @@ const SALES_BARS = [
 ];
 
 export default function SellerPromo() {
-  const { openNotice } = useMarketplace();
-
   return (
     <section
       id="seller"
@@ -89,21 +87,13 @@ export default function SellerPromo() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  openNotice({
-                    tag: "Seller Onboarding",
-                    title: "Seller Registration Coming Soon",
-                    message:
-                      "Seller storefront signup and onboarding forms are not connected yet. Once backend services are ready, merchants will be able to apply directly from this section.",
-                  })
-                }
+              <Link
+                href="/seller/apply"
                 className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 hover:bg-[#1D4ED8] transition-all"
               >
                 <span>Become a Seller</span>
                 <ArrowRightIcon className="h-4 w-4" />
-              </button>
+              </Link>
               <span className="text-xs sm:text-sm text-[#64748B]">
                 Zero upfront listing fees
               </span>

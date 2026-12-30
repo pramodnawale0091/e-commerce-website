@@ -14,6 +14,7 @@ import {
   HeartIcon,
   MenuIcon,
   SearchIcon,
+  ShieldCheckIcon,
   ShoppingCartIcon,
   StoreIcon,
   TagIcon,
@@ -23,35 +24,71 @@ import {
 export interface HeaderAccountLinkProps {
   readonly isAuthenticated: boolean;
   readonly variant: "desktop" | "mobile";
+  readonly isAdmin?: boolean;
 }
 
-export function HeaderAccountLink({
-  isAuthenticated,
-  variant,
-}: HeaderAccountLinkProps) {
-  const href = isAuthenticated ? "/account" : "/login";
-  const label = isAuthenticated ? "My Account" : "Sign In";
-
+function HeaderAdminLink({ variant }: { readonly variant: "desktop" | "mobile" }) {
   if (variant === "mobile") {
     return (
       <Link
-        href={href}
-        className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] px-3.5 py-2.5 text-left text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#2563EB] transition-colors"
+        href="/admin/sellers"
+        className="mb-2 flex items-center gap-2 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-2.5 text-left text-sm font-medium text-[#2563EB] hover:bg-[#DBEAFE] transition-colors"
       >
-        <UserIcon className="h-4.5 w-4.5 shrink-0 text-[#64748B]" />
-        <span>{label}</span>
+        <ShieldCheckIcon className="h-4.5 w-4.5 shrink-0" />
+        <span>Admin Dashboard</span>
       </Link>
     );
   }
 
   return (
     <Link
-      href={href}
-      className="hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#2563EB] transition-colors whitespace-nowrap"
+      href="/admin/sellers"
+      className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-sm font-medium text-[#2563EB] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap"
     >
-      <UserIcon className="h-4.5 w-4.5 shrink-0 text-[#64748B]" />
-      <span>{label}</span>
+      <ShieldCheckIcon className="h-4.5 w-4.5 shrink-0" />
+      <span>Admin Dashboard</span>
     </Link>
+  );
+}
+
+export function HeaderAccountLink({
+  isAuthenticated,
+  variant,
+  isAdmin = false,
+}: HeaderAccountLinkProps) {
+  const href = isAuthenticated ? "/account" : "/login";
+  const label = isAuthenticated ? "My Account" : "Sign In";
+  const adminLink =
+    isAuthenticated === true && isAdmin === true ? (
+      <HeaderAdminLink variant={variant} />
+    ) : null;
+
+  if (variant === "mobile") {
+    return (
+      <>
+        {adminLink}
+        <Link
+          href={href}
+          className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] px-3.5 py-2.5 text-left text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#2563EB] transition-colors"
+        >
+          <UserIcon className="h-4.5 w-4.5 shrink-0 text-[#64748B]" />
+          <span>{label}</span>
+        </Link>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {adminLink}
+      <Link
+        href={href}
+        className="hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#2563EB] transition-colors whitespace-nowrap"
+      >
+        <UserIcon className="h-4.5 w-4.5 shrink-0 text-[#64748B]" />
+        <span>{label}</span>
+      </Link>
+    </>
   );
 }
 
@@ -153,7 +190,7 @@ export default function HeaderClient({
             <Link href="/#deals" className="hover:text-[#1D4ED8] transition-colors">
               Top Deals
             </Link>
-            <Link href="/#seller" className="hover:text-[#1D4ED8] transition-colors">
+            <Link href="/seller/apply" className="hover:text-[#1D4ED8] transition-colors">
               Sell on ShopSphere
             </Link>
             <button
@@ -245,7 +282,7 @@ export default function HeaderClient({
           {/* Right Utility Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <Link
-              href="/#seller"
+              href="/seller/apply"
               className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] hover:text-[#2563EB] transition-colors"
             >
               <StoreIcon className="h-4 w-4" />
@@ -439,7 +476,7 @@ export default function HeaderClient({
               </span>
             </button>
             <Link
-              href="/#seller"
+              href="/seller/apply"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2 rounded-xl bg-[#EFF6FF] px-3.5 py-2.5 text-sm font-semibold text-[#2563EB]"
             >

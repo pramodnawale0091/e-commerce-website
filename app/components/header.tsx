@@ -1,5 +1,5 @@
 import { Suspense, cache } from "react";
-import { getCurrentUser } from "../../lib/auth/dal";
+import { getCurrentProfile, getCurrentUser } from "../../lib/auth/dal";
 import HeaderClient, { HeaderAccountLink } from "./header-client";
 import { UserIcon } from "./icons";
 
@@ -7,6 +7,7 @@ import { UserIcon } from "./icons";
 // a single server render while keeping the rest of the header statically
 // prerenderable under Next.js Cache Components.
 const getHeaderUser = cache(getCurrentUser);
+const getHeaderProfile = cache(getCurrentProfile);
 
 function DesktopAuthFallback() {
   return (
@@ -34,15 +35,25 @@ function MobileAuthFallback() {
 
 async function DesktopAuthSlot() {
   const user = await getHeaderUser();
+  const profile = user ? await getHeaderProfile() : null;
   return (
-    <HeaderAccountLink variant="desktop" isAuthenticated={user !== null} />
+    <HeaderAccountLink
+      variant="desktop"
+      isAuthenticated={user !== null}
+      isAdmin={profile?.role === "admin"}
+    />
   );
 }
 
 async function MobileAuthSlot() {
   const user = await getHeaderUser();
+  const profile = user ? await getHeaderProfile() : null;
   return (
-    <HeaderAccountLink variant="mobile" isAuthenticated={user !== null} />
+    <HeaderAccountLink
+      variant="mobile"
+      isAuthenticated={user !== null}
+      isAdmin={profile?.role === "admin"}
+    />
   );
 }
 
